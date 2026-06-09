@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brief — Lumin Estúdio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #9A7B0A;
+    --gold-light: #C4A135;
+    --gold-pale: #F5EDD6;
+    --gold-ultra: #FAF5E8;
+    --black: #1A1A1A;
+    --dark: #2C2C2C;
+    --mid: #6B6B6B;
+    --light: #D4D4D4;
+    --white: #FFFFFF;
+    --cream: #FDFBF6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .hero {
+    background: var(--black);
+    padding: 56px 40px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(154,123,10,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .logo-e {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+  .logo-text-wrap { text-align: left; line-height: 1; }
+  .logo-lumin {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: 8px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+  .logo-studio {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 6px;
+    color: rgba(255,255,255,0.55);
+    text-transform: lowercase;
+    margin-top: 3px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1px;
+    font-weight: 300;
+  }
+  .gold-line {
+    width: 48px; height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+    opacity: 0.6;
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    background: var(--black);
+    padding: 0 40px 20px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    justify-content: center;
+  }
+  .prog-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .prog-step:hover { opacity: 0.8; }
+  .prog-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(154,123,10,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.3);
+    transition: all 0.3s;
+    background: transparent;
+  }
+  .prog-dot.active {
+    border-color: var(--gold-light);
+    background: var(--gold);
+    color: white;
+  }
+  .prog-dot.done {
+    border-color: var(--gold);
+    background: rgba(154,123,10,0.2);
+    color: var(--gold-light);
+  }
+  .prog-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .prog-dot.active ~ .prog-label, .prog-label.active { color: var(--gold-light); }
+  .prog-line {
+    width: 36px; height: 1px;
+    background: rgba(154,123,10,0.2);
+    margin-bottom: 18px;
+    flex-shrink: 0;
+  }
+
+  /* FORM CONTAINER */
+  .container { max-width: 680px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  /* SECTIONS */
+  .section { display: none; animation: fadeUp 0.4s ease; }
+  .section.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-ultra);
+    border: 1px solid rgba(154,123,10,0.2);
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  .section-badge span {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--gold);
+  }
+  .section-num {
+    font-size: 9px;
+    color: var(--light);
+    font-weight: 400;
+    letter-spacing: 2px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--black);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .section-desc {
+    font-size: 13px;
+    color: var(--mid);
+    margin-bottom: 36px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* QUESTIONS */
+  .question {
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .question-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+  .question-hint {
+    font-size: 12px;
+    color: var(--mid);
+    margin-bottom: 8px;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    background: white;
+    border: 1px solid var(--light);
+    border-radius: 2px;
+    padding: 12px 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--black);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(154,123,10,0.08);
+  }
+  textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+  select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239A7B0A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+
+  /* RADIO / CHECKBOX GROUPS */
+  .option-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .option-btn {
+    padding: 9px 18px;
+    border: 1px solid var(--light);
+    border-radius: 2px;
+    background: white;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--mid);
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .option-btn:hover { border-color: var(--gold-light); color: var(--dark); }
+  .option-btn.selected {
+    background: var(--gold-ultra);
+    border-color: var(--gold);
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* DIVIDER */
+  .q-divider {
+    border: none;
+    border-top: 1px solid rgba(154,123,10,0.12);
+    margin: 32px 0;
+  }
+
+  /* NAV BUTTONS */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(154,123,10,0.12);
+  }
+  .btn-back {
+    background: transparent;
+    border: 1px solid var(--light);
+    padding: 12px 28px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mid);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-back:hover { border-color: var(--dark); color: var(--dark); }
+  .btn-next {
+    background: var(--gold);
+    border: none;
+    padding: 13px 36px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: white;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-next:hover { background: #7D6408; transform: translateY(-1px); }
+  .btn-next svg { transition: transform 0.2s; }
+  .btn-next:hover svg { transform: translateX(3px); }
+
+  /* STEP COUNTER */
+  .step-counter {
+    font-size: 11px;
+    color: var(--light);
+    letter-spacing: 2px;
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 300;
+  }
+
+  /* SUCCESS */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .success-screen.show { display: block; animation: fadeUp 0.5s ease; }
+  .success-icon {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--gold-ultra);
+    border: 1.5px solid rgba(154,123,10,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+  }
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--black);
+    margin-bottom: 12px;
+  }
+  .success-msg {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.7;
+    max-width: 400px;
+    margin: 0 auto 32px;
+    font-weight: 300;
+  }
+  .success-badge {
+    display: inline-block;
+    background: var(--gold-ultra);
+    border: 1px solid rgba(154,123,10,0.2);
+    padding: 8px 20px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-radius: 2px;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 11px;
+    color: rgba(154,123,10,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-top: 1px solid var(--gold-pale);
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding: 40px 24px 32px; }
+    .progress-bar { padding: 0 16px 16px; gap: 0; }
+    .prog-line { width: 16px; }
+    .prog-label { font-size: 7px; }
+    .container { padding: 32px 16px 60px; }
+    .section-title { font-size: 24px; }
+    .logo-lumin { font-size: 26px; letter-spacing: 5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="logo-mark">
+    <svg class="logo-e" viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M48 8 L16 8 L6 35 L16 62 L48 62 L48 50 L22 50 L18 42 L44 42 L44 28 L18 28 L22 20 L48 20 Z" fill="#C4A135"/>
+    </svg>
+    <div class="logo-text-wrap">
+      <span class="logo-lumin">LUMIN</span>
+      <span class="logo-studio">estūdio</span>
+    </div>
+  </div>
+  <p class="hero-title">Formulário de diagnóstico</p>
+  <div class="gold-line"></div>
+  <p class="hero-sub">Clínica Beauté · Brief de marketing digital</p>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-bar" id="progressBar">
+  <div class="prog-step" onclick="goToStep(0)">
+    <div class="prog-dot active" id="dot0">1</div>
+    <span class="prog-label" id="lbl0">Clínica</span>
+  </div>
+  <div class="prog-line"></div>
+  <div class="prog-step" onclick="goToStep(1)">
+    <div class="prog-dot" id="dot1">2</div>
+    <span class="prog-label" id="lbl1">Público</span>
+  </div>
+  <div class="prog-line"></div>
+  <div class="prog-step" onclick="goToStep(2)">
+    <div class="prog-dot" id="dot2">3</div>
+    <span class="prog-label" id="lbl2">Instagram</span>
+  </div>
+  <div class="prog-line"></div>
+  <div class="prog-step" onclick="goToStep(3)">
+    <div class="prog-dot" id="dot3">4</div>
+    <span class="prog-label" id="lbl3">Identidade</span>
+  </div>
+  <div class="prog-line"></div>
+  <div class="prog-step" onclick="goToStep(4)">
+    <div class="prog-dot" id="dot4">5</div>
+    <span class="prog-label" id="lbl4">Objetivos</span>
+  </div>
+  <div class="prog-line"></div>
+  <div class="prog-step" onclick="goToStep(5)">
+    <div class="prog-dot" id="dot5">6</div>
+    <span class="prog-label" id="lbl5">Estrutura</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ======= SECTION 1 ======= -->
+  <div class="section active" id="sec0">
+    <div class="section-badge"><span>01 / 06</span><span class="section-num">— Perfil Profissional</span></div>
+    <h2 class="section-title">Sobre a clínica</h2>
+    <p class="section-desc">Vamos começar com o básico. Essas informações nos ajudam a entender quem vocês são e o que oferecem ao mercado.</p>
+
+    <div class="question">
+      <label class="question-label">Nome completo da clínica</label>
+      <input type="text" placeholder="Ex: Clínica Beauté" id="q1_1">
+    </div>
+    <div class="question">
+      <label class="question-label">Nome dos médicos (Dr. e Dra.)</label>
+      <input type="text" placeholder="Ex: Dr. João Silva e Dra. Ana Silva" id="q1_2">
+    </div>
+    <div class="question">
+      <label class="question-label">Há quanto tempo a clínica está no mercado?</label>
+      <select id="q1_3">
+        <option value="">Selecione</option>
+        <option>Menos de 1 ano</option>
+        <option>1 a 3 anos</option>
+        <option>3 a 5 anos</option>
+        <option>Mais de 5 anos</option>
+      </select>
+    </div>
+    <div class="question">
+      <label class="question-label">Quais procedimentos vocês mais realizam?</label>
+      <p class="question-hint">Selecione todos que se aplicam</p>
+      <div class="option-group" id="q1_4">
+        <button class="option-btn" onclick="toggle(this)">Rinoplastia</button>
+        <button class="option-btn" onclick="toggle(this)">Lipoaspiração</button>
+        <button class="option-btn" onclick="toggle(this)">Mamoplastia</button>
+        <button class="option-btn" onclick="toggle(this)">Abdominoplastia</button>
+        <button class="option-btn" onclick="toggle(this)">Harmonização facial</button>
+        <button class="option-btn" onclick="toggle(this)">Blefaroplastia</button>
+        <button class="option-btn" onclick="toggle(this)">Lifting facial</button>
+        <button class="option-btn" onclick="toggle(this)">Gluteoplastia</button>
+        <button class="option-btn" onclick="toggle(this)">Outros</button>
+      </div>
+    </div>
+    <div class="question">
+      <label class="question-label">Quais procedimentos querem destacar nos próximos 3 meses?</label>
+      <textarea placeholder="Ex: Queremos focar em rinoplastia e lipoaspiração HD no próximo trimestre..." id="q1_5"></textarea>
+    </div>
+    <div class="question">
+      <label class="question-label">Quais são os principais diferenciais da clínica?</label>
+      <textarea placeholder="Ex: Tecnologia exclusiva, método próprio, pós-operatório acompanhado, atendimento humanizado..." id="q1_6"></textarea>
+    </div>
+
+    <div class="nav-row">
+      <div></div>
+      <button class="btn-next" onclick="next()">
+        Próximo
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="step-counter">01 de 06</p>
+  </div>
+
+  <!-- ======= SECTION 2 ======= -->
+  <div class="section" id="sec1">
+    <div class="section-badge"><span>02 / 06</span><span class="section-num">— Paciente Ideal</span></div>
+    <h2 class="section-title">Seu público-alvo</h2>
+    <p class="section-desc">Entender quem é o paciente ideal é o passo mais importante para criar conteúdo que converte.</p>
+
+    <div class="question">
+      <label class="question-label">Faixa etária do paciente ideal</label>
+      <div class="option-group" id="q2_1">
+        <button class="option-btn" onclick="toggle(this)">18–25 anos</button>
+        <button class="option-btn" onclick="toggle(this)">26–35 anos</button>
+        <button class="option-btn" onclick="toggle(this)">36–45 anos</button>
+        <button class="option-btn" onclick="toggle(this)">46–55 anos</button>
+        <button class="option-btn" onclick="toggle(this)">55+ anos</button>
+      </div>
+    </div>
+    <div class="question">
+      <label class="question-label">Qual o perfil de renda do paciente que vocês atendem?</label>
+      <select id="q2_2">
+        <option value="">Selecione</option>
+        <option>Classes C/D (popular)</option>
+        <option>Classe C/B (intermediário)</option>
+        <option>Classes A/B (premium)</option>
+        <option>Classe A (luxury)</option>
+        <option>Todos os perfis</option>
+      </select>
+    </div>
+    <div class="question">
+      <label class="question-label">Qual é a principal dor ou desejo que leva o paciente a buscar vocês?</label>
+      <textarea placeholder="Ex: Insegurança com a aparência, desejo de rejuvenescimento, sequelas de procedimentos anteriores..." id="q2_3"></textarea>
+    </div>
+    <div class="question">
+      <label class="question-label">Vocês atendem por qual modalidade?</label>
+      <div class="option-group" id="q2_4">
+        <button class="option-btn" onclick="toggle(this)">Apenas particular</button>
+        <button class="option-btn" onclick="toggle(this)">Plano de saúde</button>
+        <button class="option-btn" onclick="toggle(this)">Ambos</button>
+      </div>
+    </div>
+    <div class="question">
+      <label class="question-label">Quais são as principais objeções antes de agendar?</label>
+      <div class="option-group" id="q2_5">
+        <button class="option-btn" onclick="toggle(this)">Medo do procedimento</button>
+        <button class="option-btn" onclick="toggle(this)">Preço / parcelamento</button>
+        <button class="option-btn" onclick="toggle(this)">Falta de confiança</button>
+        <button class="option-btn" onclick="toggle(this)">Dúvidas técnicas</button>
+        <button class="option-btn" onclick="toggle(this)">Medo do pós-operatório</button>
+        <button class="option-btn" onclick="toggle(this)">Não sabe se precisa</button>
+      </div>
+    </div>
+    <div class="question">
+      <label class="question-label">Vocês atualmente recebem pacientes de qual região?</label>
+      <input type="text" placeholder="Ex: Belém e região metropolitana, todo o Pará, Brasil inteiro..." id="q2_6">
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="back()">← Voltar</button>
+      <button class="btn-next" onclick="next()">
+        Próximo
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="step-counter">02 de 06</p>
+  </div>
+
+  <!-- ======= SECTION 3 ======= -->
+  <div class="section" id="sec2">
+    <div class="section-badge"><span>03 / 06</span><span class="section-num">— Presença Digital</span></div>
+    <h2 class="section-title">Situação do Instagram</h2>
+    <p class="section-desc">Queremos entender onde vocês estão hoje para construir o melhor caminho daqui pra frente.</p>
+
+    <div class="question">
+      <label class="question-label">Qual é o @ atual da clínica no Instagram?</label>
+      <input type="text" placeholder="@clinicabeaute" id="q3_1">
+    </div>
+    <div class="question">
+      <label class="question-label">Número aproximado de seguidores hoje</label>
+      <select id="q3_2">
+        <option value="">Selecione</option>
+        <option>Menos de 500</option>
+        <option>500 a 1.000</option>
+        <option>1.000 a 5.000</option>
+        <option>5.000 a 10.000</option>
+        <option>10.000 a 50.000</option>
+        <option>Mais de 50.000</option>
+      </select>
+    </div>
+    <div class="question">
+      <label class="question-label">Por que o perfil ficou parado?</label>
+      <div class="option-group" id="q3_3">
+        <button class="option-btn" onclick="toggle(this)">Falta de tempo</button>
+        <button class="option-btn" onclick="toggle(this)">Falta de ideias</button>
+        <button class="option-btn" onclick="toggle(this)">Sem equipe dedicada</button>
+        <button class="option-btn" onclick="toggle(this)">Não sabia o que postar</button>
+        <button class="option-btn" onclick="toggle(this)">Agenda muito cheia</button>
+        <button class="option-btn" onclick="toggle(this)">Outros motivos</button>
+      </div>
+    </div>
+    <div class="question">
+      <label class="question-label">Existe algum conteúdo passado que gerou engajamento?</label>
+      <textarea placeholder="Ex: Vídeos nos bastidores da cirurgia, depoimentos de pacientes, curiosidades sobre procedimentos..." id="q3_4"></textarea>
+    </div>
+    <div class="question">
+      <label class="question-label">Os médicos têm disponibilidade para aparecer em vídeos?</label>
+      <div class="option-group" id="q3_5">
+        <button class="option-btn" onclick="toggle(this)">Sim, ambos</button>
+        <button class="option-btn" onclick="toggle(this)">Só o Dr.</button>
+        <button class="option-btn" onclick="toggle(this)">Só a Dra.</button>
+        <button class="option-btn" onclick="toggle(this)">Prefere não aparecer</button>
+      </div>
+    </div>
+    <div class="question">
+      <label class="question-label">Quantos dias por semana conseguem dedicar para gravações?</label>
+      <select id="q3_6">
+        <option value="">Selecione</option>
+        <option>1 dia por semana</option>
+        <option>2 dias por semana</option>
+        <option>3 ou mais dias</option>
+        <option>Prefiro gravar em bloco uma vez por mês</option>
+      </select>
+    </div>
+    <div class="question">
+      <label class="question-label">Existem outros perfis médicos além do da clínica?</label>
+      <input type="text" placeholder="Ex: @dr.joaosilva / @dra.anasilva (informar os @)" id="q3_7">
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="back()">← Voltar</button>
+      <button class="btn-next" onclick="next()">
+        Próximo
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="step-counter">03 de 06</p>
+  </div>
+
+  <!-- ======= SECTION 4 ======= -->
+  <div class="section" id="sec3">
+    <div class="section-badge"><span>04 / 06</span><span class="section-num">— Marca & Comunicação</span></div>
+    <h2 class="section-title">Identidade visual e tom</h2>
+    <p class="section-desc">Vamos entender como vocês querem ser vistos — e como querem se comunicar com os pacientes.</p>
+
+    <div class="question">
+      <label class="question-label">A clínica já possui identidade visual (logo, cores, manual)?</label>
+      <div class="option-group" id="q4_1">
+        <button class="option-btn" onclick="toggle(this)">Sim, completa</button>
+        <button class="option-btn" onclick="toggle(this)">Sim, parcial</button>
+        <button class="option-btn" onclick="toggle(this)">Só a logo</button>
+        <button class="option-btn" onclick="toggle(this)">Não tem nada ainda</button>
+      </div>
+    </div>
+    <div class="question">
+      <label class="question-label">Como vocês descrevem o tom de comunicação ideal?</label>
+      <div class="option-group" id="q4_2">
+        <button class="option-btn" onclick="toggle(this)">Sofisticado e refinado</button>
+        <button class="option-btn" onclick="toggle(this)">Acolhedor e humanizado</button>
+        <button class="option-btn" onclick="toggle(this)">Científico e técnico</button>
+        <button class="option-btn" onclick="toggle(this)">Descontraído e próximo</button>
+        <button class="option-btn" onclick="toggle(this)">Inspirador e aspiracional</button>
+      </div>
+    </div>
+    <div class="question">
+      <label class="question-label">Cite 3 perfis que vocês admiram e gostariam como referência</label>
+      <p class="question-hint">Pode ser médico, clínica, marca ou qualquer perfil que inspire</p>
+      <textarea placeholder="Ex: @drclovispoggiali, @dralucianamaluf, @drrafaelferretti — gostamos da forma como falam com os pacientes..." id="q4_3"></textarea>
+    </div>
+    <div class="question">
+      <label class="question-label">Há alguma estética ou estilo que definitivamente NÃO querem?</label>
+      <textarea placeholder="Ex: Não queremos algo muito clínico/frio, não queremos conteúdo de entretenimento raso, não queremos antes e depois agressivo..." id="q4_4"></textarea>
+    </div>
+    <div class="question">
+      <label class="question-label">Vocês têm conhecimento sobre as restrições do CFM para marketing médico?</label>
+      <div class="option-group" id="q4_5">
+        <button class="option-btn" onclick="toggle(this)">Sim, conheço bem</button>
+        <button class="option-btn" onclick="toggle(this)">Conheço parcialmente</button>
+        <button class="option-btn" onclick="toggle(this)">Não, preciso de orientação</button>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="back()">← Voltar</button>
+      <button class="btn-next" onclick="next()">
+        Próximo
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="step-counter">04 de 06</p>
+  </div>
+
+  <!-- ======= SECTION 5 ======= -->
+  <div class="section" id="sec4">
+    <div class="section-badge"><span>05 / 06</span><span class="section-num">— Resultados Esperados</span></div>
+    <h2 class="section-title">Objetivos e metas</h2>
+    <p class="section-desc">Para onde vocês querem ir? Quanto mais claro o destino, mais eficiente será o caminho.</p>
+
+    <div class="question">
+      <label class="question-label">Qual é a prioridade principal agora?</label>
+      <div class="option-group" id="q5_1">
+        <button class="option-btn" onclick="toggle(this)">Gerar novos leads</button>
+        <button class="option-btn" onclick="toggle(this)">Construir autoridade</button>
+        <button class="option-btn" onclick="toggle(this)">Crescer seguidores</button>
+        <button class="option-btn" onclick="toggle(this)">Fidelizar pacientes</button>
+        <button class="option-btn" onclick="toggle(this)">Todos igualmente</button>
+      </div>
+    </div>
+    <div class="question">
+      <label class="question-label">Como os pacientes entram em contato hoje?</label>
+      <div class="option-group" id="q5_2">
+        <button class="option-btn" onclick="toggle(this)">WhatsApp</button>
+        <button class="option-btn" onclick="toggle(this)">DM do Instagram</button>
+        <button class="option-btn" onclick="toggle(this)">Telefone</button>
+        <button class="option-btn" onclick="toggle(this)">Site</button>
+        <button class="option-btn" onclick="toggle(this)">Indicação pessoal</button>
+        <button class="option-btn" onclick="toggle(this)">Google</button>
+      </div>
+    </div>
+    <div class="question">
+      <label class="question-label">Quantas consultas novas por mês vocês gostariam de atrair pelo Instagram?</label>
+      <select id="q5_3">
+        <option value="">Selecione</option>
+        <option>5 a 10 consultas</option>
+        <option>10 a 20 consultas</option>
+        <option>20 a 40 consultas</option>
+        <option>Mais de 40 consultas</option>
+        <option>Não sei ainda</option>
+      </select>
+    </div>
+    <div class="question">
+      <label class="question-label">Existe alguma data ou sazonalidade importante nos próximos meses?</label>
+      <textarea placeholder="Ex: Evento de inauguração em julho, campanha de verão em outubro, aniversário da clínica..." id="q5_4"></textarea>
+    </div>
+    <div class="question">
+      <label class="question-label">O que seria considerado um sucesso para vocês em 90 dias?</label>
+      <textarea placeholder="Descreva em suas próprias palavras o resultado que tornaria esse investimento vitorioso para a clínica..." id="q5_5"></textarea>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="back()">← Voltar</button>
+      <button class="btn-next" onclick="next()">
+        Próximo
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="step-counter">05 de 06</p>
+  </div>
+
+  <!-- ======= SECTION 6 ======= -->
+  <div class="section" id="sec5">
+    <div class="section-badge"><span>06 / 06</span><span class="section-num">— Recursos & Investimento</span></div>
+    <h2 class="section-title">Estrutura disponível</h2>
+    <p class="section-desc">Últimas perguntas. Isso nos ajuda a montar uma proposta que realmente caiba na realidade de vocês.</p>
+
+    <div class="question">
+      <label class="question-label">Vocês já investiram em tráfego pago (Meta Ads / Instagram Ads)?</label>
+      <div class="option-group" id="q6_1">
+        <button class="option-btn" onclick="toggle(this)">Sim, atualmente</button>
+        <button class="option-btn" onclick="toggle(this)">Sim, no passado</button>
+        <button class="option-btn" onclick="toggle(this)">Não, nunca</button>
+        <button class="option-btn" onclick="toggle(this)">Interesse em iniciar</button>
+      </div>
+    </div>
+    <div class="question">
+      <label class="question-label">Qual era (ou seria) o investimento mensal em tráfego pago?</label>
+      <select id="q6_2">
+        <option value="">Selecione</option>
+        <option>Até R$ 500/mês</option>
+        <option>R$ 500 a R$ 1.500/mês</option>
+        <option>R$ 1.500 a R$ 3.000/mês</option>
+        <option>R$ 3.000 a R$ 5.000/mês</option>
+        <option>Acima de R$ 5.000/mês</option>
+        <option>Ainda não sei</option>
+      </select>
+    </div>
+    <div class="question">
+      <label class="question-label">A clínica possui equipamentos para gravação?</label>
+      <div class="option-group" id="q6_3">
+        <button class="option-btn" onclick="toggle(this)">Câmera profissional</button>
+        <button class="option-btn" onclick="toggle(this)">Ring light</button>
+        <button class="option-btn" onclick="toggle(this)">Microfone lapela</button>
+        <button class="option-btn" onclick="toggle(this)">Só o celular</button>
+        <button class="option-btn" onclick="toggle(this)">Nenhum equipamento</button>
+      </div>
+    </div>
+    <div class="question">
+      <label class="question-label">Existe alguém interno que pode apoiar o dia a dia (DMs, materiais)?</label>
+      <div class="option-group" id="q6_4">
+        <button class="option-btn" onclick="toggle(this)">Sim, secretária</button>
+        <button class="option-btn" onclick="toggle(this)">Sim, assistente</button>
+        <button class="option-btn" onclick="toggle(this)">Sim, gerente</button>
+        <button class="option-btn" onclick="toggle(this)">Não, somos nós mesmos</button>
+      </div>
+    </div>
+    <div class="question">
+      <label class="question-label">Qual faixa de investimento mensal vocês consideram para gestão de conteúdo + produção?</label>
+      <select id="q6_5">
+        <option value="">Selecione</option>
+        <option>Até R$ 1.500/mês</option>
+        <option>R$ 1.500 a R$ 3.000/mês</option>
+        <option>R$ 3.000 a R$ 5.000/mês</option>
+        <option>R$ 5.000 a R$ 8.000/mês</option>
+        <option>Acima de R$ 8.000/mês</option>
+        <option>Depende da proposta</option>
+      </select>
+    </div>
+    <div class="question">
+      <label class="question-label">Como prefere ser contatado para apresentação da proposta?</label>
+      <input type="text" placeholder="WhatsApp, e-mail ou ligação — informe contato e melhor horário" id="q6_6">
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="back()">← Voltar</button>
+      <button class="btn-next" onclick="submit()" style="background:#7D6408;">
+        Enviar brief
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l5 5 7-9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="step-counter">06 de 06</p>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M5 14l6 6 12-12" stroke="#9A7B0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="gold-line"></div>
+    <h2 class="success-title">Brief recebido</h2>
+    <p class="success-msg">Obrigado por dedicar esse tempo conosco. Analisaremos todas as informações com cuidado e entraremos em contato em breve com uma proposta personalizada para a Clínica Beauté.</p>
+    <div class="gold-line"></div>
+    <span class="success-badge">Lumin Estūdio · Marketing Médico</span>
+  </div>
+
+</div>
+
+<div class="footer">Lumin estūdio · diagnóstico confidencial</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+  // ──────────────────────────────────────────
+  // CONFIGURAÇÃO EMAILJS — preencha após criar conta
+  const EMAILJS_PUBLIC_KEY  = "1C3Ec-qNGRbmUGMMo";   // Account > API Keys
+  const EMAILJS_SERVICE_ID  = "service_0af570v";   // Email Services
+  const EMAILJS_TEMPLATE_ID = "template_xvy34og";  // Email Templates
+  // ──────────────────────────────────────────
+
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+
+  let current = 0;
+  const total = 6;
+
+  function toggle(btn) {
+    btn.classList.toggle('selected');
+  }
+
+  function updateProgress() {
+    for (let i = 0; i < total; i++) {
+      const dot = document.getElementById('dot' + i);
+      dot.classList.remove('active', 'done');
+      if (i < current) dot.classList.add('done');
+      else if (i === current) dot.classList.add('active');
+    }
+  }
+
+  function showSection(idx) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    const sec = document.getElementById('sec' + idx);
+    if (sec) sec.classList.add('active');
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function next() {
+    if (current < total - 1) {
+      current++;
+      showSection(current);
+    }
+  }
+
+  function back() {
+    if (current > 0) {
+      current--;
+      showSection(current);
+    }
+  }
+
+  function goToStep(idx) {
+    if (idx <= current) {
+      current = idx;
+      showSection(current);
+    }
+  }
+
+  function getSelected(id) {
+    return [...document.querySelectorAll(`#${id} .option-btn.selected`)]
+      .map(b => b.textContent).join(', ') || '—';
+  }
+  function val(id) {
+    const el = document.getElementById(id);
+    return el ? (el.value.trim() || '—') : '—';
+  }
+
+  function submit() {
+    const btn = document.querySelector('#sec5 .btn-next');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+
+    const params = {
+      to_email: "luminestudiocriativo@gmail.com",
+
+      // Seção 1
+      clinica_nome:         val('q1_1'),
+      clinica_medicos:      val('q1_2'),
+      clinica_tempo:        val('q1_3'),
+      clinica_procedimentos: getSelected('q1_4'),
+      clinica_destaque:     val('q1_5'),
+      clinica_diferenciais: val('q1_6'),
+
+      // Seção 2
+      publico_idade:        getSelected('q2_1'),
+      publico_renda:        val('q2_2'),
+      publico_dor:          val('q2_3'),
+      publico_modalidade:   getSelected('q2_4'),
+      publico_objecoes:     getSelected('q2_5'),
+      publico_regiao:       val('q2_6'),
+
+      // Seção 3
+      ig_arroba:            val('q3_1'),
+      ig_seguidores:        val('q3_2'),
+      ig_motivo_parado:     getSelected('q3_3'),
+      ig_conteudo_engajou:  val('q3_4'),
+      ig_aparecer:          getSelected('q3_5'),
+      ig_dias_gravacao:     val('q3_6'),
+      ig_outros_perfis:     val('q3_7'),
+
+      // Seção 4
+      id_visual:            getSelected('q4_1'),
+      id_tom:               getSelected('q4_2'),
+      id_referencias:       val('q4_3'),
+      id_nao_quero:         val('q4_4'),
+      id_cfm:               getSelected('q4_5'),
+
+      // Seção 5
+      obj_prioridade:       getSelected('q5_1'),
+      obj_contato:          getSelected('q5_2'),
+      obj_consultas:        val('q5_3'),
+      obj_datas:            val('q5_4'),
+      obj_sucesso:          val('q5_5'),
+
+      // Seção 6
+      est_trafego:          getSelected('q6_1'),
+      est_investimento_ads: val('q6_2'),
+      est_equipamentos:     getSelected('q6_3'),
+      est_apoio:            getSelected('q6_4'),
+      est_investimento_gest: val('q6_5'),
+      est_contato:          val('q6_6'),
+    };
+
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params)
+      .then(() => {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById('successScreen').classList.add('show');
+        document.getElementById('progressBar').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+      .catch(err => {
+        btn.textContent = 'Tentar novamente';
+        btn.disabled = false;
+        const msg = `Status: ${err.status}\nTexto: ${err.text}\nDetalhes: ${JSON.stringify(err)}`;
+        alert(msg);
+        console.error('EmailJS error:', err);
+      });
+  }
+</script>
+</body>
+</html>
